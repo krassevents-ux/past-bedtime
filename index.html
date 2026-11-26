@@ -136,7 +136,7 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 .pop .liveclk{color:#ff3030}
 .ihint{margin:0;font-weight:600}
 .stage .info{display:block}
-.stage .info{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:start;padding:clamp(20px,3vw,30px)}
+.stage .info{margin-top:26px;display:block;padding:clamp(18px,2.6vw,26px)}
 .info .num{width:64px;height:64px;border-radius:50%;background:var(--yel);color:#000;border:3px solid #000;display:grid;place-items:center;font-family:"Cherry Bomb One","Arial Black",sans-serif;font-size:32px;box-shadow:4px 4px 0 var(--pink)}
 .info .itx{max-width:70ch}
 .info h3{font-family:"Cherry Bomb One","Arial Black",sans-serif;font-weight:400;font-size:clamp(26px,3vw,34px);margin:0 0 8px;line-height:1.1}
@@ -144,10 +144,10 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 .liveclk{display:block;width:max-content;margin-top:14px;background:#111;border:3px solid #333;border-radius:10px;padding:0 14px;font-size:46px;line-height:1.1;box-shadow:0 0 0 3px #000}.liveclk small{font-size:22px;color:#ff6b6b;margin-left:6px}
 .info .k{font-family:"Press Start 2P",monospace;font-size:10px;color:var(--yel);margin:4px 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips button{min-height:42px;padding:6px 14px;border:2px solid #fff;border-radius:999px;background:transparent;color:#fff;font-weight:600;font-size:14px}
+.chips button{flex:none;white-space:nowrap;min-height:42px;padding:6px 14px;border:2px solid #fff;border-radius:999px;background:transparent;color:#fff;font-weight:600;font-size:14px}
 .chips button:hover{background:#fff2}.chips button.sel{background:var(--pink);border-color:var(--pink)}
 .chips b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--yel);color:#000;font-size:12px;margin-right:6px}
-@media(max-width:600px){.stage .info{grid-template-columns:minmax(0,1fr)}.info .num{width:52px;height:52px;font-size:26px}}
+
 
 /* photo ops */
 .booths{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:34px;align-items:start}
