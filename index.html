@@ -234,8 +234,10 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 .hanger .ck{background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/22px 22px;height:22px;margin:16px -20px 0;border-block:3px solid #000}
 
 /* giftables */
-.table{position:relative;height:620px;border:5px solid #fff;border-radius:28px;background:#ffffff10;backdrop-filter:blur(2px);overflow:hidden;box-shadow:10px 10px 0 #000}
-.gift{position:absolute;touch-action:none;cursor:grab;user-select:none;transition:filter .2s}
+.table{position:relative;height:clamp(520px,47vw,660px);border:5px solid #fff;border-radius:28px;background:#ffffff10;backdrop-filter:blur(2px);overflow:hidden;box-shadow:10px 10px 0 #000}
+.decor{position:absolute;z-index:0;pointer-events:none;filter:drop-shadow(5px 7px 0 #0007);animation:bob 6s ease-in-out infinite}
+.hint{position:absolute;left:3%;bottom:4%;font-family:Caveat,cursive;font-size:clamp(22px,2.2vw,30px);color:#111;background:var(--yel);border:3px solid #000;border-radius:12px;padding:2px 14px;transform:rotate(-3deg);box-shadow:4px 4px 0 #000;z-index:1}
+.gift{position:absolute;z-index:2;touch-action:none;cursor:grab;user-select:none;transition:filter .2s}
 .gift:active{cursor:grabbing}
 .gift img{pointer-events:none;filter:drop-shadow(6px 8px 0 #0008)}
 .gift .t{position:absolute;left:50%;bottom:-14px;translate:-50% 0;white-space:nowrap;background:var(--yel);color:#000;font-weight:800;font-size:14px;border:3px solid #000;border-radius:999px;padding:4px 12px;transform:rotate(-3deg)}
@@ -269,6 +271,7 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
   .touch{grid-template-columns:minmax(0,1fr)}
   .hero .stk{opacity:.7}
   .eye{display:none}
+  .decor{display:none}
   .hero .stk[src*="hearts"]{display:none}
   .speech{border-radius:28px}
 }
@@ -394,10 +397,15 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 <section class="band" id="gifts"><div class="wrap">
   <div class="sec-head"><h2 class="bub reveal">Influencer Invitees</h2><div><p class="lede reveal">A real house party leaves a mess. Ours leaves branded keepsakes. Drag things around the table.</p><button class="btn" id="mess">Make a mess</button></div></div>
   <div class="table" id="table">
-    <div class="gift" style="left:4%;top:8%;width:min(300px,40%)" data-r="-8"><img src="a/pizzabox.webp" alt="Past Bedtime pizza box with QR code and offer coupons"><span class="t">Pizza box</span></div>
-    <div class="gift" style="left:40%;top:4%;width:min(240px,34%)" data-r="6"><img src="a/hangers.webp" alt="Do Not Disturb and Come Back Later door hangers"><span class="t">Custom door hanger</span></div>
-    <div class="gift" style="left:70%;top:14%;width:min(170px,26%)" data-r="-4"><img src="a/receipt.webp" alt="Past Bedtime branded receipt"><span class="t">Branding on receipt</span></div>
-    <div class="gift" style="left:20%;top:56%;width:min(170px,26%)" data-r="10"><img src="a/keytag.webp" alt="Keytag reading Where is my house key?"><span class="t">Branding on keytag</span></div>
+    <img class="decor" src="a/cd.webp" alt="" style="left:39%;top:72%;width:8%;rotate:-12deg">
+    <img class="decor" src="a/hearts.webp" alt="" style="left:50%;top:83%;width:11%;rotate:6deg">
+    <img class="decor" src="a/cash.webp" alt="" style="left:61%;top:70%;width:9%;rotate:14deg">
+    <img class="decor" src="a/mojito.webp" alt="" style="left:90%;top:42%;width:7%;rotate:10deg">
+    <span class="hint">psst… drag everything around</span>
+    <div class="gift" style="left:2%;top:5%;width:37%" data-r="-6"><img src="a/pizzabox.webp" alt="Past Bedtime pizza box with QR code and offer coupons"><span class="t">Pizza box</span></div>
+    <div class="gift" style="left:41%;top:4%;width:27%" data-r="5"><img src="a/hangers.webp" alt="Do Not Disturb and Come Back Later door hangers"><span class="t">Custom door hanger</span></div>
+    <div class="gift" style="left:72%;top:4%;width:16%" data-r="-5"><img src="a/receipt.webp" alt="Past Bedtime branded receipt"><span class="t">Branding on receipt</span></div>
+    <div class="gift" style="left:75%;top:58%;width:14%" data-r="9"><img src="a/keytag.webp" alt="Keytag reading Where is my house key?"><span class="t">Branding on keytag</span></div>
   </div>
   <div class="touch">
     <div class="tp reveal"><b>At the door</b>Sponsor giftables handed over at entry, the first thing every guest touches.</div>
@@ -668,7 +676,7 @@ const mpos = [[4, 4], [48, 22], [8, 50], [50, 64]];
 gifts.forEach((g, i) => { g.style.rotate = g.dataset.r + 'deg'; if (innerWidth < 820) { g.style.left = mpos[i][0] + '%'; g.style.top = mpos[i][1] + '%'; g.style.width = '44%'; } drag(g, table); });
 $('#mess').addEventListener('click', () => gifts.forEach(g => {
   g.style.transition = 'left .7s cubic-bezier(.2,1.4,.4,1),top .7s cubic-bezier(.2,1.4,.4,1),rotate .7s';
-  g.style.left = (Math.random() * 62) + '%'; g.style.top = (Math.random() * 62) + '%'; g.style.rotate = (Math.random() * 40 - 20) + 'deg';
+  const w = parseFloat(g.style.width) || 30; g.style.left = (Math.random() * (96 - w)) + '%'; g.style.top = (Math.random() * 50) + '%'; g.style.rotate = (Math.random() * 40 - 20) + 'deg';
   setTimeout(() => g.style.transition = '', 750);
 }));
 
