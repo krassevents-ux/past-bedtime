@@ -86,8 +86,9 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 .what{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
 .win{background:var(--paper);color:#111;border:3px solid #000;border-radius:10px;box-shadow:8px 8px 0 #000;max-width:340px;justify-self:end;touch-action:none;position:relative;transition:transform .3s}
 .win .bar{display:flex;justify-content:space-between;align-items:center;background:var(--yel);border-bottom:3px solid #000;padding:6px 10px;cursor:grab;border-radius:7px 7px 0 0;font-family:"Press Start 2P",monospace;font-size:10px}
-.win .bar button{width:30px;height:30px;border:2px solid #000;background:#fff;border-radius:6px;font-weight:800}
-.win ul{margin:0;padding:18px 18px 18px 36px;font-weight:800;font-size:18px}.win li{margin:6px 0}
+.win .bar button{width:30px;height:30px;border:2px solid #000;background:#ff5a5a;border-radius:6px;display:grid;place-items:center;padding:0;box-shadow:2px 2px 0 #000}.win .bar button:hover{background:#ff2b2b}
+.wlab{font-family:VT323,monospace;font-size:20px;padding:12px 18px 0;color:#555}
+.win ul{margin:0;padding:6px 18px 18px 36px;font-weight:800;font-size:18px}.win li{margin:6px 0}
 .win.shake{animation:shk .5s}@keyframes shk{25%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
 .speech{background:#fff;color:#111;border:4px solid #000;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;padding:clamp(30px,5vw,60px);font-weight:600;font-size:clamp(17px,1.8vw,22px);text-align:center;position:relative;box-shadow:8px 8px 0 #000}
 .speech b{font-family:"Cherry Bomb One";font-weight:400;font-size:1.3em;color:var(--pink);-webkit-text-stroke:1px #000}
@@ -121,6 +122,20 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 .photo.setup .beams,.photo.setup .dark,.photo.setup .hot{opacity:0!important;pointer-events:none}
 .photo.setup::after{content:"The setup";position:absolute;left:16px;bottom:14px;background:#fff;color:#000;font-weight:800;border:3px solid #000;border-radius:10px;padding:4px 12px;box-shadow:3px 3px 0 #000}
 .photo .hot{transition:opacity .3s}
+.stagewrap{position:relative}
+.pop{position:absolute;z-index:8;width:min(340px,calc(100% - 16px));background:#fff;color:#111;border:4px solid #000;border-radius:18px;padding:16px 18px 18px;box-shadow:6px 6px 0 var(--pink),6px 6px 0 4px #000;animation:popin .35s cubic-bezier(.2,1.6,.4,1)}
+.pop[hidden]{display:none}
+.pop.flow{position:relative;left:auto!important;top:auto!important;width:100%;margin-top:20px}
+@keyframes popin{from{transform:scale(.6);opacity:0}}
+.pop h3{font-family:"Cherry Bomb One","Arial Black",sans-serif;font-weight:400;font-size:24px;line-height:1.1;margin:0 0 6px;padding-right:30px}
+.pop p{margin:0;font-size:15px;line-height:1.45}
+.pop .k{font-family:"Press Start 2P",monospace;font-size:9px;color:var(--pink);margin-bottom:8px}
+.pop .px{position:absolute;right:8px;top:8px;width:32px;height:32px;border:2px solid #000;border-radius:50%;background:var(--yel);display:grid;place-items:center;padding:0}
+.pop .arr{position:absolute;width:18px;height:18px;background:#fff;border:4px solid #000;transform:rotate(45deg);margin-left:-9px}
+.pop.below .arr{top:-11px;border-right:0;border-bottom:0}.pop.above .arr{bottom:-11px;border-left:0;border-top:0}
+.pop .liveclk{color:#ff3030}
+.ihint{margin:0;font-weight:600}
+.stage .info{display:block}
 .stage .info{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:start;padding:clamp(20px,3vw,30px)}
 .info .num{width:64px;height:64px;border-radius:50%;background:var(--yel);color:#000;border:3px solid #000;display:grid;place-items:center;font-family:"Cherry Bomb One","Arial Black",sans-serif;font-size:32px;box-shadow:4px 4px 0 var(--pink)}
 .info .itx{max-width:70ch}
@@ -128,7 +143,7 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 .info p{margin:0;font-size:17px}
 .liveclk{display:block;width:max-content;margin-top:14px;background:#111;border:3px solid #333;border-radius:10px;padding:0 14px;font-size:46px;line-height:1.1;box-shadow:0 0 0 3px #000}.liveclk small{font-size:22px;color:#ff6b6b;margin-left:6px}
 .info .k{font-family:"Press Start 2P",monospace;font-size:10px;color:var(--yel);margin:4px 0 10px}
-.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:16px;border-top:2px dashed #fff5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips button{min-height:42px;padding:6px 14px;border:2px solid #fff;border-radius:999px;background:transparent;color:#fff;font-weight:600;font-size:14px}
 .chips button:hover{background:#fff2}.chips button.sel{background:var(--pink);border-color:var(--pink)}
 .chips b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--yel);color:#000;font-size:12px;margin-right:6px}
@@ -328,8 +343,9 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 <section class="band" id="what"><div class="wrap">
   <h2 class="bub reveal" style="margin-bottom:40px">What is Past Bedtime?</h2>
   <div class="what">
-    <div class="win reveal" id="win"><div class="bar"><span>party.exe</span><button aria-label="Close window" id="winx">×</button></div>
-      <ul><li>Immersive</li><li>Instagrammable</li><li>Themed</li><li>College culture</li><li>Y2K</li><li>Experience driven</li></ul></div>
+    <div class="win reveal" id="win"><div class="bar"><span>party.exe</span><button aria-label="Close window" id="winx"><svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M2 2L10 10M10 2L2 10" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+      <div class="wlab">rooms open tonight:</div>
+      <ul><li>Bedroom main stage</li><li>Living room photobooth</li><li>Mirror selfie spot</li><li>The Fridge bar</li><li>Sponsor giftables</li><li>Influencer invitees</li></ul></div>
     <div class="speech reveal"><span id="type" data-t="Past Bedtime transforms a nightclub into the house party everyone wishes they were invited to, using immersive styling, nostalgic details and curated touchpoints to create a memorable, social-first nightlife experience."></span><span class="caret"></span></div>
   </div>
 </div></section>
@@ -339,21 +355,20 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
     <div class="note reveal"><ul><li>Vertical bed backdrop</li><li>Study desk DJ booth</li><li>Wardrobe rail</li><li>Messy room aesthetic</li><li>Bedside lamp</li></ul></div></div>
   <div class="stage">
     <div>
+      <div class="stagewrap" id="stageWrap">
       <div class="photo reveal" id="stagePic">
         <img src="a/stage.jpg" alt="Past Bedtime main stage: DJ at a study desk in front of a giant vertical bed with Past Bedtime pillows, a ladder shelf with alarm clock and lamp, and a wardrobe rail">
         <div class="beams"><i class="beam" style="left:5%;--c:#ff2bd6;--d:3.2s"></i><i class="beam" style="left:35%;--c:#5ef2ff;--d:2.6s;animation-delay:-1s"></i><i class="beam" style="left:65%;--c:#ffb340;--d:3.6s;animation-delay:-2s"></i></div>
         <div class="dark"></div>
+      </div>
+      <div class="pop" id="pop" role="dialog" aria-live="polite" hidden><button class="px" aria-label="Close"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2L10 10M10 2L2 10" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></svg></button><div class="k" id="popK"></div><h3 id="popT"></h3><p id="popD"></p><i class="arr" id="popA"></i></div>
       </div>
       <div class="ctrls stagectl">
         <div class="seg" role="group" aria-label="View"><button class="on" data-mode="party" aria-pressed="true">Party mode</button><button data-mode="setup" aria-pressed="false">Just the setup</button></div>
         <div class="fx"><button class="btn pink" id="beatBtn" aria-pressed="false">Drop the beat · 128 BPM</button><button class="btn" id="lightBtn" aria-pressed="false">Kill the lights</button></div>
       </div>
     </div>
-    <div class="panel info" id="stageInfo" aria-live="polite">
-      <div class="num" id="siN">★</div>
-      <div class="itx"><div class="k" id="siK">TAP A NUMBER</div><h3 id="siT">Welcome to the bedroom</h3><p id="siD">The DJ plays from a study desk, in front of the bed you were supposed to be asleep in. Tap a number on the photo, or a chip below, to look around the room.</p></div>
-      <div class="chips" id="chips"></div>
-    </div>
+    <div class="panel info" id="stageInfo"><p class="ihint">Tap a number on the photo to look around the room, or jump straight in:</p><div class="chips" id="chips"></div></div>
   </div>
 </div></section>
 
@@ -371,7 +386,7 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
       <div class="ctrls"><button class="btn blue" data-shoot="mirror">Mirror selfie</button></div>
     </div>
   </div>
-  <div class="pile" id="pile"><div class="empty">your polaroids land here. drag them around</div></div>
+  <div class="pile" id="pile"><div class="empty">Tap “Take the shot” or “Mirror selfie” above<br>and your polaroids will land right here</div></div>
 </div></section>
 
 <section class="band" id="kitchen"><div class="wrap">
@@ -563,7 +578,7 @@ win.querySelector('.bar').addEventListener('pointerdown', e => {
   const up = () => { win.removeEventListener('pointermove', mv); win.removeEventListener('pointerup', up); };
   win.addEventListener('pointermove', mv); win.addEventListener('pointerup', up);
 });
-$('#winx').addEventListener('click', () => { win.classList.remove('shake'); void win.offsetWidth; win.classList.add('shake'); toast("Nice try. You can't close the party."); });
+$('#winx').addEventListener('click', () => { win.classList.remove('shake'); void win.offsetWidth; win.classList.add('shake'); toast("You can't close the party."); });
 
 /* stage hotspots */
 const spots = [
@@ -576,24 +591,80 @@ const spots = [
 const sp = $('#stagePic');
 sp.insertAdjacentHTML('beforeend', spots.map((s, i) => `<button class="hot" style="left:${s.x}%;top:${s.y}%" data-i="${i}" aria-label="${s.t}">${i + 1}</button>`).join(''));
 $('#chips').innerHTML = spots.map((s, i) => `<button data-i="${i}"><b>${i + 1}</b>${s.t}</button>`).join('');
+const pop = $('#pop'), wrap = $('#stageWrap');
+let openI = -1;
+const closePop = () => { pop.hidden = true; openI = -1; $$('.hot,#chips button').forEach(h => h.classList.remove('sel')); };
 const pick = i => {
-  const s = spots[i];
+  if (openI === i) { closePop(); return; }
+  const s = spots[i]; openI = i;
   $$('.hot').forEach(h => h.classList.toggle('sel', +h.dataset.i === i));
   $$('#chips button').forEach(h => h.classList.toggle('sel', +h.dataset.i === i));
-  $('#siN').textContent = i + 1; $('#siK').textContent = s.k; $('#siT').textContent = s.t; $('#siD').textContent = s.d;
-  if (s.clock) { $('#siD').insertAdjacentHTML('beforeend', '<span class="liveclk led" id="live"></span>'); liveTick(); }
+  $('#popK').textContent = s.k; $('#popT').textContent = s.t; $('#popD').textContent = s.d;
+  if (s.clock) { $('#popD').insertAdjacentHTML('beforeend', '<span class="liveclk led" id="live"></span>'); liveTick(); }
+  pop.hidden = false; pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = '';
+  const W = wrap.clientWidth, H = sp.clientHeight, dx = W * s.x / 100, dy = H * s.y / 100, pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const narrow = W < 600, below = narrow || s.y < 50, left = narrow ? 0 : Math.max(8, Math.min(W - pw - 8, dx - pw / 2));
+  pop.className = 'pop ' + (below ? 'below' : 'above') + (narrow ? ' flow' : '');
+  pop.style.left = left + 'px'; pop.style.top = (below ? dy + 30 : dy - 30 - ph) + 'px';
+  $('#popA').style.left = Math.max(22, Math.min(pop.offsetWidth - 22, dx - left)) + 'px';
 };
-sp.addEventListener('click', e => { const b = e.target.closest('.hot'); if (b) pick(+b.dataset.i); });
-$('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (sp.classList.contains('setup')) setMode('party'); pick(+b.dataset.i); });
+sp.addEventListener('click', e => { const b = e.target.closest('.hot'); if (b) { e.stopPropagation(); pick(+b.dataset.i); } });
+pop.querySelector('.px').addEventListener('click', closePop);
+document.addEventListener('click', e => { if (!pop.hidden && !e.target.closest('#pop,.hot,#chips')) closePop(); });
+addEventListener('resize', closePop);
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; if (sp.classList.contains('setup')) setMode('party');
+  const i = +b.dataset.i; if (openI === i) { closePop(); return; }
+  sp.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => { openI = -1; pick(i); }, RM ? 0 : 450);
+});
 sp.addEventListener('pointermove', e => { const r = sp.getBoundingClientRect(); sp.style.setProperty('--mx', (e.clientX - r.left) + 'px'); sp.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
 const setMode = m => {
   sp.classList.toggle('setup', m === 'setup');
   $$('.seg button').forEach(b => { const on = b.dataset.mode === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   $('.fx').classList.toggle('off', m === 'setup');
+  if (m === 'setup') { closePop(); beatOff(); }
 };
 $$('.seg button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 const tog = (btn, cls, on, off) => btn.addEventListener('click', () => { const v = sp.classList.toggle(cls); btn.setAttribute('aria-pressed', v); btn.textContent = v ? on : off; btn.classList.toggle('on', v); });
-tog($('#beatBtn'), 'beat', 'Stop the beat', 'Drop the beat · 128 BPM');
+/* Drop the beat: an original 128 BPM house loop synthesised live with Web Audio */
+const Beat = (() => {
+  let ctx, out, noise, timer, step = 0, next = 0;
+  const spb = 60 / 128 / 4;
+  const init = () => {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+    out = ctx.createGain(); out.gain.value = .6; out.connect(comp); comp.connect(ctx.destination);
+    noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  };
+  const env = (g, t, peak, dec) => { g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(.001, t + dec); };
+  const kick = t => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(42, t + .13); env(g, t, 1.1, .38); o.connect(g).connect(out); o.start(t); o.stop(t + .4); };
+  const nz = (t, type, f, peak, dec, q = 1) => { const n = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noise; fl.type = type; fl.frequency.value = f; fl.Q.value = q; env(g, t, peak, dec); n.connect(fl).connect(g).connect(out); n.start(t); n.stop(t + dec + .02); };
+  const clap = t => { [0, .012, .024].forEach(o => nz(t + o, 'bandpass', 1400, .55, .12, 1.4)); };
+  const bass = (t, f) => { const o = ctx.createOscillator(), fl = ctx.createBiquadFilter(), g = ctx.createGain(); o.type = 'sawtooth'; o.frequency.value = f; fl.type = 'lowpass'; fl.Q.value = 6; fl.frequency.setValueAtTime(900, t); fl.frequency.exponentialRampToValueAtTime(140, t + .16); env(g, t, .32, .2); o.connect(fl).connect(g).connect(out); o.start(t); o.stop(t + .22); };
+  const stab = (t, fs) => { const fl = ctx.createBiquadFilter(), g = ctx.createGain(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(2600, t); fl.frequency.exponentialRampToValueAtTime(500, t + .25); env(g, t, .09, .3); fl.connect(g).connect(out); fs.forEach(f => [-7, 7].forEach(dt => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = dt; o.connect(fl); o.start(t); o.stop(t + .32); })); };
+  const roots = [55, 43.65, 65.41, 49], chords = [[220, 261.6, 329.6], [174.6, 220, 261.6], [196, 261.6, 329.6], [196, 246.9, 293.7]];
+  const play = (n, t) => {
+    const s = n % 16, bar = Math.floor(n / 16) % 4;
+    if (s % 4 === 0) kick(t);
+    if (s === 4 || s === 12) clap(t);
+    if (s % 4 === 2) nz(t, 'highpass', 7000, .22, .16); else if (s % 2 === 1) nz(t, 'highpass', 9000, .08, .04);
+    if (s % 4 === 2 || s % 4 === 3) bass(t, roots[bar] * (s % 4 === 3 ? 2 : 1));
+    if (s === 3 || s === 6 || s === 11) stab(t, chords[bar]);
+  };
+  const tick = () => { while (next < ctx.currentTime + .12) { play(step, next); next += spb; step = (step + 1) % 64; } };
+  return {
+    on() { if (!ctx) init(); ctx.resume(); out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(.6, ctx.currentTime); step = 0; next = ctx.currentTime + .06; clearInterval(timer); timer = setInterval(tick, 25); },
+    off() { if (!ctx) return; clearInterval(timer); out.gain.setTargetAtTime(0, ctx.currentTime, .05); }
+  };
+})();
+const beatBtn = $('#beatBtn');
+const beatOff = () => { sp.classList.remove('beat'); beatBtn.setAttribute('aria-pressed', false); beatBtn.textContent = 'Drop the beat · 128 BPM'; beatBtn.classList.remove('on'); Beat.off(); };
+beatBtn.addEventListener('click', () => {
+  if (sp.classList.contains('beat')) { beatOff(); return; }
+  sp.classList.add('beat'); beatBtn.setAttribute('aria-pressed', true); beatBtn.textContent = 'Stop the beat'; beatBtn.classList.add('on');
+  try { Beat.on(); toast('Volume up, the party just started'); } catch (e) { toast('Your browser blocked the sound'); }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) beatOff(); });
 tog($('#lightBtn'), 'lightsoff', 'Lights back on', 'Kill the lights');
 
 /* tilt */
