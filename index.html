@@ -71,7 +71,7 @@ header{position:sticky;top:12px;z-index:20;display:flex;justify-content:center;p
 nav{display:flex;align-items:center;gap:4px;background:#000c;backdrop-filter:blur(10px);border:2px solid #fff;border-radius:999px;padding:6px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;transition:background .2s,color .2s}
 nav a:hover,nav a.act{background:var(--pink)}
-nav .logo .nlogo{height:20px;margin-right:7px;vertical-align:-4px;display:inline-block}
+nav a.nig{padding:6px 10px 6px 12px;display:flex;align-items:center}nav a.nig:hover{background:#fff2}nav .nlogo{height:26px;display:block;filter:drop-shadow(2px 2px 0 #000);transition:transform .25s}nav a.nig:hover .nlogo{transform:rotate(-8deg) scale(1.12)}
 nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#000}
 #meter{position:fixed;left:0;top:0;height:5px;background:linear-gradient(90deg,var(--pink),var(--yel),var(--blue));z-index:30;width:0}
 
@@ -84,6 +84,7 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 .hero .stk{z-index:1}.herobox{position:relative;z-index:2}
 .byline{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
 .hero .by{font-family:"Cherry Bomb One","Arial Black",sans-serif;font-size:clamp(20px,2.6vw,32px);-webkit-text-stroke:6px #000;paint-order:stroke fill;transform:rotate(-4deg);display:inline-block}
+.oohl,.dlink{display:inline-block}.oohl:hover .ooh,.foot a:hover .flogo,.dlink:hover .dlogo{filter:drop-shadow(4px 5px 0 #ff2bd6)}
 .ooh{width:clamp(96px,11vw,150px);filter:drop-shadow(4px 5px 0 #000);animation:oohp 3s ease-in-out infinite;transform-origin:50% 80%}
 @keyframes oohp{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
 .clock{display:inline-flex;align-items:center;gap:10px;background:#111;border:3px solid #333;border-radius:12px;padding:2px 16px;box-shadow:0 0 0 3px #000,0 10px 30px #ff00004d;margin-top:22px}
@@ -186,7 +187,7 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 .pile .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fffb;padding:20px;font-family:Caveat;font-size:28px}
 .pol{position:absolute;width:190px;background:#fff;padding:10px 10px 0;box-shadow:6px 8px 0 #0008;cursor:grab;touch-action:none;animation:drop .6s cubic-bezier(.2,1.5,.4,1)}
 .pol .ph{aspect-ratio:1;background-size:cover;background-position:center;animation:dev 3s ease-out forwards}
-.pol .stamp{position:absolute;right:16px;top:calc(100% - 78px);width:42px;rotate:-12deg;filter:drop-shadow(2px 2px 0 #000);opacity:.95}
+.pol .stamp{position:absolute;right:16px;top:calc(100% - 78px);width:42px;rotate:-12deg;filter:drop-shadow(2px 2px 0 #000);opacity:.95}.pol .stamp img{width:100%;display:block}
 .pol p{font-family:Caveat;font-size:22px;color:#222;margin:0;padding:6px 2px 8px;text-align:center;line-height:1.1}
 @keyframes dev{from{filter:brightness(2.6) contrast(.3) sepia(1) blur(5px)}to{filter:none}}
 @keyframes drop{from{transform:translateY(-200px) rotate(30deg) scale(1.4);opacity:0}}
@@ -273,7 +274,7 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 .hanger.pop{transform:rotate(-4deg) scale(1.05)}
 .hanger .dnd{font-family:"Cherry Bomb One";font-size:44px;line-height:.9;color:var(--red);-webkit-text-stroke:2px #000}
 .hanger .nm{font-family:"Cherry Bomb One";font-size:28px;margin:12px 0 4px;word-break:break-word}
-.hprop{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font:600 13px Lexend,sans-serif;color:#555}.hprop img{height:26px}
+.hprop{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font:600 13px Lexend,sans-serif;color:#555}.hprop img{height:26px}
 .hanger .ck{background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/22px 22px;height:22px;margin:16px -20px 0;border-block:3px solid #000}
 
 /* giftables */
@@ -302,13 +303,6 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 .foot{display:flex;flex-direction:column;align-items:center;gap:14px}
 .flogo{width:clamp(130px,16vw,190px);filter:drop-shadow(5px 6px 0 #000);animation:oohp 3s ease-in-out infinite}
 .foot small{font:400 12px Lexend,sans-serif;background:#000c;padding:6px 12px;border-radius:8px;color:#fffc;max-width:90vw}
-.seal{position:fixed;left:16px;bottom:16px;z-index:25;width:96px;height:96px;display:block;opacity:0;pointer-events:none;transform:scale(.4) rotate(-90deg);transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s;filter:drop-shadow(4px 5px 0 #000)}
-.seal svg{width:100%;height:100%}.seal .spin{transform-origin:100px 100px;animation:spin 14s linear infinite}
-.seal img{position:absolute;left:50%;top:50%;width:46%;translate:-50% -50%;animation:oohp 3s ease-in-out infinite}
-.seal.on{opacity:1;pointer-events:auto;transform:none}
-.seal.on:hover{transform:scale(1.12) rotate(-6deg)}.seal:hover .spin{animation-duration:3s}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:600px){.seal{width:70px;height:70px;left:10px;bottom:10px}}
 .foot span{background:#000;padding:8px 12px;border-radius:8px;line-height:2}
 .spark{position:fixed;pointer-events:none;z-index:70;width:18px;height:18px;margin:-9px;animation:sp .9s ease-out forwards}
 @keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(0) rotate(180deg);opacity:0}}
@@ -350,12 +344,12 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
 <body>
 <canvas id="floor" aria-hidden="true"></canvas>
 <div id="meter"></div>
-<div id="intro" aria-hidden="true"><div><div class="ipres"><img src="a/ooh.webp" alt="">presents</div><div class="led"><span id="ih">11</span><span class="blink">:</span><span id="im">59</span></div><p>ain't ya sleepy?</p></div></div>
+<div id="intro" aria-hidden="true"><div><div class="ipres"><a href="https://instagram.com/ooh.live" target="_blank" rel="noopener"><img src="a/ooh.webp" alt="OOH.LIVE on Instagram"></a>presents</div><div class="led"><span id="ih">11</span><span class="blink">:</span><span id="im">59</span></div><p>ain't ya sleepy?</p></div></div>
 <div class="flash" id="flash"></div>
 <div class="toast" id="toast" role="status"></div>
 
 <header><nav aria-label="Sections">
-  <a class="logo" href="#top"><img class="nlogo" src="a/ooh.webp" alt="OOH">Past Bedtime</a>
+  <a class="nig" href="https://instagram.com/ooh.live" target="_blank" rel="noopener" aria-label="OOH.LIVE on Instagram"><img class="nlogo" src="a/ooh.webp" alt=""></a><a class="logo" href="#top">Past Bedtime</a>
   <a href="#what">The idea</a><a href="#stage">Main stage</a><a href="#photo">Photobooths</a><a href="#kitchen">Kitchen</a><a href="#journey">Journey</a><a href="#guests">Guest list</a><a href="#gifts">Giftables</a><a href="#home">Contact us</a>
 </nav></header>
 
@@ -368,7 +362,7 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
   <img class="stk float" data-p="-50" src="a/bubble.webp" alt="" style="right:24%;top:14%;width:min(110px,12vw);opacity:.85;animation-delay:-4s">
   <div class="herobox">
     <h1 class="bub" id="title" aria-label="Past Bedtime">PAST BEDTIME</h1>
-    <div class="byline"><span class="by">concept by</span><img class="ooh" src="a/ooh.webp" alt="OOH"></div>
+    <div class="byline"><span class="by">concept by</span><a class="oohl" href="https://instagram.com/ooh.live" target="_blank" rel="noopener"><img class="ooh" src="a/ooh.webp" alt="OOH.LIVE on Instagram"></a></div>
     <div class="clock" title="Party o'clock"><span class="led"><span id="hh">11</span><span class="blink">:</span><span id="mm">59</span></span><small>PM</small></div>
     <div class="tags"><span class="tag">Immersive</span><span class="tag">Instagrammable</span><span class="tag">Themed</span><span class="tag">College culture</span><span class="tag">Y2K</span><span class="tag">Experience driven</span></div>
   </div>
@@ -442,7 +436,7 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
         <div class="word">THE<br>FRIDGE</div>
         <div class="pull">pull the handle</div>
         </div>
-        <div class="dside dback" aria-hidden="true"><i class="shelf" style="top:18%"></i><i class="shelf" style="top:62%"></i><img class="dlogo" src="a/ooh.webp" alt=""><div class="dnote">property of OOH.LIVE<br>hands off the snacks</div></div>
+        <div class="dside dback"><i class="shelf" style="top:18%"></i><i class="shelf" style="top:62%"></i><a class="dlink" href="https://instagram.com/ooh.live" target="_blank" rel="noopener"><img class="dlogo" src="a/ooh.webp" alt="OOH.LIVE on Instagram"></a><div class="dnote">property of OOH.LIVE<br>hands off the snacks</div></div>
       </div>
     </div>
   </div>
@@ -462,7 +456,7 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
   <div class="rsvp" style="margin-top:0">
     <div class="reveal"><h2 class="bub" style="font-size:clamp(34px,4.6vw,58px);margin-bottom:26px">Get on the list</h2><p class="lede">Type your name and we'll hang your door tag. Proof you were out past bedtime.</p>
       <form id="rsvpForm"><label for="nm" class="small" style="flex-basis:100%">Your name</label><input id="nm" maxlength="24" autocomplete="name" placeholder="e.g. Riya"><button class="btn pink" type="submit">Hang my tag</button></form></div>
-    <div class="hanger reveal" id="hanger"><div class="dnd">DO NOT DISTURB</div><div class="nm" id="hname">You</div><div>is out past bedtime</div><div class="led" style="font-size:30px;margin-top:8px" id="hapt">Apartment 023</div><div class="hprop"><img src="a/ooh.webp" alt="OOH">property</div><div class="ck"></div></div>
+    <div class="hanger reveal" id="hanger"><div class="dnd">DO NOT DISTURB</div><div class="nm" id="hname">You</div><div>is out past bedtime</div><div class="led" style="font-size:30px;margin-top:8px" id="hapt">Apartment 023</div><a class="hprop" href="https://instagram.com/ooh.live" target="_blank" rel="noopener"><img src="a/ooh.webp" alt="OOH.LIVE on Instagram">property</a><div class="ck"></div></div>
   </div>
 </div></section>
 
@@ -506,11 +500,8 @@ nav .logo{font-family:"Cherry Bomb One";font-size:17px;background:#fff;color:#00
   </div>
 </div></section>
 </main>
-<div class="foot"><img class="flogo" src="a/ooh.webp" alt="OOH.LIVE"><span>PAST BEDTIME · AN OUT OF HOUSE LIVE PROPERTY · OOH.LIVE</span><small>© 2026 OOH.LIVE. Concept, design and IP of Out of House Live. All rights reserved.</small></div>
-<a class="seal" href="https://instagram.com/ooh.live" aria-label="An OOH.LIVE property, on Instagram">
-  <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><circle cx="100" cy="100" r="97" fill="#000" stroke="#fff" stroke-width="4"/><circle cx="100" cy="100" r="58" fill="#8ec5ff" stroke="#fff" stroke-width="3"/><g class="spin"><text font-family="Lexend,sans-serif" font-weight="800" font-size="17" letter-spacing="1.5" fill="#fff"><textPath href="#ring" textLength="470">AN OOH.LIVE PROPERTY ★ OUT OF HOUSE LIVE ★ </textPath></text></g></svg>
-  <img src="a/ooh.webp" alt="">
-</a>
+<div class="foot"><a href="https://instagram.com/ooh.live" target="_blank" rel="noopener"><img class="flogo" src="a/ooh.webp" alt="OOH.LIVE on Instagram"></a><span>PAST BEDTIME · AN OUT OF HOUSE LIVE PROPERTY · OOH.LIVE</span><small>© 2026 OOH.LIVE. Concept, design and IP of Out of House Live. All rights reserved.</small></div>
+
 
 <script>
 {
@@ -523,6 +514,7 @@ setTimeout(() => $('#intro').classList.add('gone'), RM ? 0 : 1500);
 
 /* warped checker floor */
 const cv = $('#floor'), cx = cv.getContext('2d');
+const wm = new Image(); wm.src = 'a/icon.png';
 let W = 0, H = 0, mx = -999, my = -999, t0 = 0, running = true;
 const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
 size(); addEventListener('resize', size);
@@ -547,6 +539,16 @@ const draw = t => {
     cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.lineTo(c[0], c[1]); cx.lineTo(d[0], d[1]);
   }
   cx.fill();
+  if (wm.complete && wm.naturalWidth) {
+    cx.globalAlpha = .17;
+    for (let j = 0; j < rows; j++) for (let i = 1 - (j % 2); i < cols; i += 2) {
+      if ((i * 5 + j * 3) % 7) continue;
+      const a = pts[j][i], b = pts[j][i + 1], c = pts[j + 1][i + 1], d = pts[j + 1][i];
+      const mxc = (a[0] + b[0] + c[0] + d[0]) / 4, myc = (a[1] + b[1] + c[1] + d[1]) / 4, ang = Math.atan2(b[1] - a[1], b[0] - a[0]), sz = Math.hypot(b[0] - a[0], b[1] - a[1]) * .72;
+      cx.save(); cx.translate(mxc, myc); cx.rotate(ang); cx.drawImage(wm, -sz / 2, -sz / 2, sz, sz); cx.restore();
+    }
+    cx.globalAlpha = 1;
+  }
   const g = cx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .2, W / 2, H / 2, Math.max(W, H) * .8);
   g.addColorStop(0, '#0000'); g.addColorStop(1, '#000a'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
 };
@@ -576,7 +578,6 @@ const secs = $$('main section[id]'), links = $$('nav a[href^="#"]');
 addEventListener('scroll', () => {
   const p = scrollY / (document.documentElement.scrollHeight - innerHeight);
   $('#meter').style.width = (p * 100) + '%';
-  $('.seal').classList.toggle('on', scrollY > innerHeight * .7 && p < .97);
   let cur = ''; secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
   links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + cur && cur !== 'top'));
   journey();
@@ -599,7 +600,7 @@ tyIO.observe(ty);
 const drag = (el, bounds) => {
   let sx, sy, ox, oy;
   el.addEventListener('pointerdown', e => {
-    if (e.target.closest('button')) return;
+    if (e.target.closest('button,a')) return;
     el.setPointerCapture(e.pointerId); sx = e.clientX; sy = e.clientY;
     ox = parseFloat(el.style.left) || 0; oy = parseFloat(el.style.top) || 0;
     el.style.zIndex = ++drag.z;
@@ -735,7 +736,7 @@ $$('[data-shoot]').forEach(b => b.addEventListener('click', () => {
     p.style.left = (5 + Math.random() * 70) + '%'; p.style.top = (4 + Math.random() * 30) + '%';
     p.style.rotate = (Math.random() * 24 - 12) + 'deg'; p.style.zIndex = ++drag.z;
     const cap = caps[k][Math.floor(Math.random() * 4)];
-    p.innerHTML = `<div class="ph" style="background-image:url(a/${k}.jpg)"></div><p>${cap}</p><img class="stamp" src="a/ooh.webp" alt="">`;
+    p.innerHTML = `<div class="ph" style="background-image:url(a/${k}.jpg)"></div><p>${cap}</p><a class="stamp" href="https://instagram.com/ooh.live" target="_blank" rel="noopener" aria-label="OOH.LIVE on Instagram"><img src="a/ooh.webp" alt=""></a>`;
     pile.appendChild(p); drag(p, pile); shooting = false;
   };
   step();
@@ -744,7 +745,7 @@ $$('[data-shoot]').forEach(b => b.addEventListener('click', () => {
 /* fridge */
 const fr = $('#fridge'), fb = $('#fridgeBtn');
 const openF = () => { const o = fr.classList.toggle('open'); fb.textContent = o ? 'Close the fridge' : 'Open the fridge'; $('#door').setAttribute('aria-label', o ? 'Close the fridge door' : 'Open the fridge door'); };
-$('#door').addEventListener('click', openF); fb.addEventListener('click', openF);
+$('#door').addEventListener('click', e => { if (!e.target.closest('a')) openF(); }); fb.addEventListener('click', openF);
 $('#door').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openF(); } });
 
 /* guest journey */
